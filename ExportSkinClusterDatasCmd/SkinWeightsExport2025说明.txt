@@ -1,0 +1,8 @@
+# ExportSkinClusterDatas 命令开发
+#选中蒙皮物体,导出其权重数据到指定文件夹,.CSV格式
+SkinWeightsExport2025是最新的进阶版本,带有合并权重的功能,API版本默认是Maya2025,替换成其他版本可在VisualStudio中设置API包含路径,重新编译即可.使用示例:
+combineJoints=['joint11,joint12,joint13,targetJoint1'
+,'joint21,joint22,joint23,joint24,targetJoint2'
+,'joint31,joint32,joint33,joint34,joint35,targetJoint3'
+,'joint41,joint42,joint43,joint44,joint45,targetJoint4']
+cmds.ExportSkinClusterDatas(fp="D:/MayaWorkingFiles/MayaSkins/",cjs=combineJoints)
