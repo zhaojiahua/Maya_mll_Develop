@@ -1,6 +1,4 @@
-#ifndef _PointsToPointsByUVCmd
-#define _PointsToPointsByUVCmd
-
+#pragma once
 #include <maya/MPxCommand.h>
 #include <maya/MSelectionList.h>
 #include <maya/MFnMesh.h>
@@ -15,6 +13,8 @@
 #include <maya/MItMeshPolygon.h>
 #include <maya/MItGeometry.h>
 
+
+//命令类
 class PointsToPointsByUV : public MPxCommand
 {
 
@@ -34,13 +34,8 @@ private:
 	MDagPath dagpath1, dagpath2;
 	MPointArray pointsArray1, pointsArray2;
 
-	int uvIndex;
-
 public:
 	bool isUVactive = false;
 	MSelectionList selectObjs;
 	MIntArray GetPlolygonIDs(MDagPath inpath);
-
 };
-
-#endif
