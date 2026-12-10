@@ -1,16 +1,9 @@
-//
-// Copyright (C) ZhaoJiahua
-// 
-// File: pluginMain.cpp
-//
-// Author: Maya Plug-in Wizard 2.0
-//
 
 #include "PointsToPointsByUVCmd.h"
 
 #include <maya/MFnPlugin.h>
 
-MStatus initializePlugin( MObject obj )
+MStatus initializePlugin(MObject obj)
 //
 //	Description:
 //		this method is called when the plug-in is loaded into Maya.  It 
@@ -20,11 +13,11 @@ MStatus initializePlugin( MObject obj )
 //	Arguments:
 //		obj - a handle to the plug-in object (use MFnPlugin to access it)
 //
-{ 
+{
 	MStatus   status;
-	MFnPlugin plugin( obj, "ZhaoJiahua", "2022", "Any");
+	MFnPlugin plugin(obj, "ZhaoJiahua", "2022", "Any");
 
-	status = plugin.registerCommand( "PointsToPointsByUV", PointsToPointsByUV::creator );
+	status = plugin.registerCommand("PointsToPointsByUV", PointsToPointsByUV::creator);
 	if (!status) {
 		status.perror("registerCommand");
 		return status;
@@ -33,7 +26,7 @@ MStatus initializePlugin( MObject obj )
 	return status;
 }
 
-MStatus uninitializePlugin( MObject obj )
+MStatus uninitializePlugin(MObject obj)
 //
 //	Description:
 //		this method is called when the plug-in is unloaded from Maya. It 
@@ -44,9 +37,9 @@ MStatus uninitializePlugin( MObject obj )
 //
 {
 	MStatus   status;
-	MFnPlugin plugin( obj );
+	MFnPlugin plugin(obj);
 
-	status = plugin.deregisterCommand( "PointsToPointsByUV" );
+	status = plugin.deregisterCommand("PointsToPointsByUV");
 	if (!status) {
 		status.perror("deregisterCommand");
 		return status;
